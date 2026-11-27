@@ -86,29 +86,42 @@ export function CountersQuizView({ mode, counterIds, onExit }: CountersQuizViewP
   }
 
   return (
-    <div className="flex flex-col items-center gap-6 p-6">
-      <div className="flex w-full max-w-[480px] justify-between">
-        <button type="button" className="text-sm text-neutral-500 dark:text-neutral-400" onClick={onExit}>
+    <div className="flex flex-col gap-8 px-6 pt-6 pb-12 sm:px-8">
+      <div className="flex items-center justify-between">
+        <button
+          type="button"
+          className="text-fg-muted hover:text-fg cursor-pointer text-[14px] transition-colors"
+          onClick={onExit}
+        >
           ← Home
         </button>
-        <span className="font-medium text-neutral-950 dark:text-neutral-100">
-          Score: {score.correct} / {score.attempts}
+        <span className="flex items-baseline gap-2 text-[13px]">
+          <span className="text-fg-subtle">Score</span>
+          <span className="text-fg font-mono tabular-nums">
+            {score.correct} / {score.attempts}
+          </span>
         </span>
       </div>
 
-      <div className="flex w-full max-w-[480px] flex-col items-center gap-2 rounded-xl border border-neutral-200 p-8 dark:border-neutral-800">
-        <p className="text-sm font-semibold uppercase tracking-wide text-purple-600 dark:text-purple-400">Which counter?</p>
+      {/* Keyed on the question so a new prompt visibly replaces the old one. */}
+      <div
+        key={`${question.object.kanji}:${question.answer.id}`}
+        className="anim-swap flex flex-col items-center gap-2 text-center"
+      >
+        <p className="text-accent-text text-[13px] font-medium">Which counter?</p>
         {/* Decorative: the kanji, kana and meaning below carry the question. */}
-        <p className="my-3 text-6xl" aria-hidden="true">
+        <p className="text-6xl leading-none" aria-hidden="true">
           {question.object.emoji}
         </p>
-        <p className="mb-1 text-2xl text-neutral-950 dark:text-neutral-100">
+        <p className="text-fg mt-1 text-2xl tracking-tight">
           {question.object.kanji === question.object.kana
             ? question.object.kana
             : `${question.object.kanji} (${question.object.kana})`}
         </p>
-        <p className="mb-5 italic text-neutral-500 dark:text-neutral-400">{question.object.meaning}</p>
+        <p className="text-fg-muted text-[15px]">{question.object.meaning}</p>
+      </div>
 
+      <div className="border-line flex flex-col gap-4 border-t pt-7">
         {mode === 'typed' ? (
           <TypedAnswerInput disabled={!!feedback} onSubmit={handleTypedSubmit} />
         ) : (
@@ -123,34 +136,41 @@ export function CountersQuizView({ mode, counterIds, onExit }: CountersQuizViewP
 
         {feedback && (
           <div
-            className={`mt-4 w-full rounded-lg p-4 text-center ${
-              feedback.wasCorrect ? 'bg-green-500/10' : 'bg-red-500/10'
+            className={`anim-verdict rounded-panel border p-4 ${
+              feedback.wasCorrect ? 'border-correct-line bg-correct-soft' : 'border-wrong-line bg-wrong-soft'
             }`}
           >
-            <p className="text-neutral-500 dark:text-neutral-400">{feedback.wasCorrect ? 'Correct!' : 'Not quite.'}</p>
+            <p className={`text-[13px] font-medium ${feedback.wasCorrect ? 'text-correct' : 'text-wrong'}`}>
+              {feedback.wasCorrect ? 'Correct' : 'Not quite'}
+            </p>
+            <p className="text-fg-muted mt-1.5 text-[13px]">
+              Question: Which counter for{' '}
+              {question.object.kanji === question.object.kana
+                ? question.object.kana
+                : `${question.object.kanji} (${question.object.kana})`}{' '}
+              — {question.object.meaning}?
+            </p>
             {!feedback.wasCorrect && (
-              <p className="mt-2 text-[15px] text-neutral-500 dark:text-neutral-400">You answered: {feedback.yourAnswer}</p>
+              <p className="text-fg-muted mt-1.5 text-[13px]">You answered {feedback.yourAnswer}</p>
             )}
-            <p className="my-2 text-xl text-neutral-950 dark:text-neutral-100">
+            <p className="text-fg mt-2 text-xl">
               Answer: {feedback.correct.kanji} ({feedback.correct.kana})
             </p>
-            <p className="mb-2 text-sm text-neutral-500 dark:text-neutral-400">{feedback.correct.usage}</p>
+            <p className="text-fg-muted mt-1 text-[13px]">{feedback.correct.usage}</p>
             {feedback.alsoAccepted.length > 0 && (
-              <p className="mb-2 text-sm text-neutral-500 dark:text-neutral-400">
+              <p className="text-fg-muted mt-1 text-[13px]">
                 Also accepted: {feedback.alsoAccepted.map((c) => `${c.kanji} (${c.kana})`).join(', ')}
               </p>
             )}
             {feedback.note && (
-              <p className="mx-auto mb-2 max-w-[38ch] text-[13px] leading-snug text-neutral-500 dark:text-neutral-400">
-                {feedback.note}
-              </p>
+              <p className="text-fg-muted mt-2 max-w-[46ch] text-[13px] leading-snug">{feedback.note}</p>
             )}
             <button
               type="button"
-              className="mt-2 rounded-lg bg-purple-600 px-6 py-2.5 text-[15px] text-white"
+              className="bg-accent text-accent-fg rounded-control mt-4 w-full cursor-pointer px-6 py-3 text-[15px] font-medium transition-colors active:translate-y-px"
               onClick={nextQuestion}
             >
-              Next question →
+              Next question
             </button>
           </div>
         )}

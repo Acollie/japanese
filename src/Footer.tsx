@@ -9,8 +9,15 @@ export function Footer() {
   }, []);
 
   return (
-    <footer className="mt-auto flex flex-col items-center justify-center gap-2 border-t border-neutral-200 px-6 py-5 dark:border-neutral-800">
-      <a href="https://github.com/Acollie" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+    <footer className="border-line-soft mt-auto flex items-center justify-between gap-3 border-t px-6 py-4 sm:px-8">
+      <a
+        href="https://github.com/Acollie"
+        target="_blank"
+        rel="noopener"
+        aria-label="GitHub"
+        title="GitHub"
+        className="rounded-full"
+      >
         <img
           src="https://github.com/Acollie.png"
           alt=""
@@ -18,7 +25,7 @@ export function Footer() {
         />
       </a>
       {hits !== null && (
-        <span className="text-xs text-neutral-400 dark:text-neutral-500">{hits.toLocaleString()} visits</span>
+        <span className="text-fg-subtle font-mono text-[12px] tabular-nums">{hits.toLocaleString()} visits</span>
       )}
     </footer>
   );

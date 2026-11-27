@@ -51,8 +51,8 @@ function App() {
   }
 
   return (
-    <div className="flex min-h-screen w-full justify-center bg-neutral-50 py-0 sm:py-10 dark:bg-neutral-950">
-      <div className="flex w-full max-w-2xl flex-col bg-white text-neutral-500 sm:rounded-2xl sm:border sm:border-neutral-200 sm:shadow-sm dark:bg-neutral-900 dark:text-neutral-400 sm:dark:border-neutral-800">
+    <div className="bg-canvas flex min-h-[100dvh] w-full justify-center py-0 sm:items-start sm:py-12">
+      <div className="bg-surface text-fg sm:rounded-shell sm:border-line sm:shadow-card flex w-full max-w-2xl flex-col sm:border">
         {view === 'quiz' && domain === 'verbs' && <QuizView mode={mode} forms={selectedForms} onExit={() => setView('home')} />}
         {view === 'quiz' && domain === 'counters' && (
           <CountersQuizView mode={mode} counterIds={selectedCounterIds} onExit={() => setView('home')} />

@@ -27,7 +27,7 @@ export const counterObjects: CounterObjectEntry[] = [
     emoji: '🐶',
     counterId: 'hiki',
     alsoAccepted: ['tou'],
-    note: '匹 is the everyday choice, but a large dog can take 頭 — the split is roughly "carryable" versus not.',
+    note: '匹 is the everyday choice, but a large dog can take 頭. The split is roughly "carryable" versus not.',
   },
   { id: 'sakana', kanji: '魚', kana: 'さかな', meaning: 'fish', emoji: '🐟', counterId: 'hiki' },
   { id: 'mushi', kanji: '虫', kana: 'むし', meaning: 'insect', emoji: '🐛', counterId: 'hiki' },
@@ -48,7 +48,7 @@ export const counterObjects: CounterObjectEntry[] = [
     meaning: 'rabbit',
     emoji: '🐰',
     counterId: 'wa',
-    note: 'Famously counted with 羽 like birds, not 匹 — one story is that Buddhist monks classed rabbits as birds so they could eat them.',
+    note: 'Famously counted with 羽 like birds, not 匹. One story is that Buddhist monks classed rabbits as birds so they could eat them.',
   },
   { id: 'niwatori', kanji: 'にわとり', kana: 'にわとり', meaning: 'chicken', emoji: '🐔', counterId: 'wa' },
 
@@ -65,7 +65,7 @@ export const counterObjects: CounterObjectEntry[] = [
     meaning: 'banana',
     emoji: '🍌',
     counterId: 'hon',
-    note: 'Long and thin wins over food — a single banana is 一本.',
+    note: 'Long and thin wins over food. A single banana is 一本.',
   },
 
   // --- 枚 (mai): flat, thin objects ---
@@ -82,7 +82,7 @@ export const counterObjects: CounterObjectEntry[] = [
     meaning: 'book',
     emoji: '📕',
     counterId: 'satsu',
-    note: 'Books take 冊, not 本 — 本 is the counter for long thin objects, despite also being the word for "book".',
+    note: 'Books take 冊, not 本. 本 is the counter for long thin objects, despite also being the word for "book".',
   },
   { id: 'zasshi', kanji: '雑誌', kana: 'ざっし', meaning: 'magazine', emoji: '📖', counterId: 'satsu' },
   { id: 'nooto', kanji: 'ノート', kana: 'ノート', meaning: 'notebook', emoji: '📓', counterId: 'satsu' },

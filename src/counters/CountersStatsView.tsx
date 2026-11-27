@@ -6,7 +6,8 @@ interface CountersStatsViewProps {
   onExit: () => void;
 }
 
-const CELL = 'border-b border-neutral-200 px-2 py-2.5 text-sm dark:border-neutral-800';
+const HEAD = 'text-fg-subtle pb-2 text-left text-[12px] font-medium';
+const CELL = 'text-fg py-3 pr-3 align-middle text-[13px]';
 
 export function CountersStatsView({ onExit }: CountersStatsViewProps) {
   const [stats, setStats] = useState(() => getStats(objectCounters));
@@ -17,43 +18,50 @@ export function CountersStatsView({ onExit }: CountersStatsViewProps) {
   }
 
   return (
-    <div className="flex flex-col items-center gap-4 p-6">
-      <div className="w-full max-w-[640px]">
-        <button type="button" className="text-sm text-neutral-500 dark:text-neutral-400" onClick={onExit}>
+    <div className="flex flex-col gap-6 px-6 pt-6 pb-12 sm:px-8">
+      <div className="flex flex-col gap-5">
+        <button
+          type="button"
+          className="text-fg-muted hover:text-fg w-fit cursor-pointer text-[14px] transition-colors"
+          onClick={onExit}
+        >
           ← Home
         </button>
+        <h2 className="text-fg text-2xl font-semibold tracking-tight">Your progress</h2>
       </div>
-      <h2 className="text-2xl font-medium text-neutral-950 dark:text-neutral-100">Your progress</h2>
 
       {stats.length === 0 ? (
-        <p className="text-neutral-500 dark:text-neutral-400">No quiz attempts yet — take a quiz to start tracking progress.</p>
+        <div className="border-line-soft bg-canvas rounded-panel flex flex-col gap-1.5 px-6 py-10 text-center">
+          <p className="text-fg text-[15px] font-medium">Nothing tracked yet</p>
+          <p className="text-fg-muted text-[13px]">Take a quiz and your accuracy per counter shows up here.</p>
+        </div>
       ) : (
-        <table className="w-full max-w-[640px] border-collapse">
+        <table className="w-full border-collapse">
           <thead>
-            <tr>
-              <th className={`${CELL} text-left font-medium text-neutral-500 dark:text-neutral-400`}>Counter</th>
-              <th className={`${CELL} text-left font-medium text-neutral-500 dark:text-neutral-400`}>Used for</th>
-              <th className={`${CELL} text-left font-medium text-neutral-500 dark:text-neutral-400`}>Accuracy</th>
-              <th className={`${CELL} text-left font-medium text-neutral-500 dark:text-neutral-400`}>Attempts</th>
+            <tr className="border-line border-b">
+              <th className={HEAD}>Counter</th>
+              <th className={HEAD}>Used for</th>
+              <th className={`${HEAD} w-28`}>Accuracy</th>
+              <th className={`${HEAD} w-20`}>Attempts</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody className="divide-line-soft divide-y">
             {stats.map((s) => (
               <tr key={s.counter.id}>
-                <td className={`${CELL} text-neutral-950 dark:text-neutral-100`}>
+                <td className={CELL}>
                   {s.counter.kanji} ({s.counter.kana})
                 </td>
-                <td className={`${CELL} text-neutral-950 dark:text-neutral-100`}>{s.counter.usage}</td>
-                <td className={`${CELL} text-neutral-950 dark:text-neutral-100`}>
-                  <div className="mr-2 inline-block h-2 w-20 rounded-full bg-neutral-100 align-middle dark:bg-neutral-800">
-                    <div
-                      className="h-full rounded-full bg-purple-600"
+                <td className={CELL}>{s.counter.usage}</td>
+                <td className={CELL}>
+                  <span className="font-mono tabular-nums">{Math.round(s.accuracy * 100)}%</span>
+                  <span className="bg-line-soft mt-1.5 block h-[3px] w-16 overflow-hidden rounded-full">
+                    <span
+                      className="bg-accent block h-full rounded-full"
                       style={{ width: `${Math.round(s.accuracy * 100)}%` }}
                     />
-                  </div>
-                  <span>{Math.round(s.accuracy * 100)}%</span>
+                  </span>
                 </td>
-                <td className={`${CELL} text-neutral-950 dark:text-neutral-100`}>
+                <td className={`${CELL} font-mono tabular-nums`}>
                   {s.correct} / {s.attempts}
                 </td>
               </tr>
@@ -65,7 +73,7 @@ export function CountersStatsView({ onExit }: CountersStatsViewProps) {
       {stats.length > 0 && (
         <button
           type="button"
-          className="mt-2 rounded-lg border border-neutral-200 px-5 py-2.5 text-sm text-neutral-500 dark:border-neutral-800 dark:text-neutral-400"
+          className="border-line text-fg-muted rounded-control hover:border-wrong-line hover:text-wrong w-fit cursor-pointer border px-5 py-2.5 text-[13px] transition-colors active:translate-y-px"
           onClick={handleReset}
         >
           Reset progress

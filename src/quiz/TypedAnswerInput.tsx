@@ -17,12 +17,16 @@ export function TypedAnswerInput({ disabled, onSubmit }: TypedAnswerInputProps) 
 
   return (
     <form className="flex w-full gap-2" onSubmit={handleSubmit}>
+      <label className="sr-only" htmlFor="answer">
+        Your answer
+      </label>
       <input
-        className="flex-1 rounded-lg border border-neutral-200 bg-white px-3.5 py-3 text-lg text-neutral-950 disabled:opacity-60 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100"
+        id="answer"
+        className="border-line bg-surface text-fg rounded-control placeholder:text-fg-subtle focus:border-accent-line min-w-0 flex-1 border px-3.5 py-3 text-lg transition-colors disabled:opacity-60"
         type="text"
         value={value}
         onChange={(e) => setValue(e.target.value)}
-        placeholder="Type romaji or kana…"
+        placeholder="Romaji or kana"
         disabled={disabled}
         autoFocus
         autoComplete="off"
@@ -31,7 +35,7 @@ export function TypedAnswerInput({ disabled, onSubmit }: TypedAnswerInputProps) 
       />
       <button
         type="submit"
-        className="rounded-lg bg-purple-600 px-5 py-3 text-base text-white disabled:cursor-not-allowed disabled:opacity-50"
+        className="bg-accent text-accent-fg rounded-control disabled:bg-line disabled:text-fg-subtle shrink-0 cursor-pointer px-5 py-3 text-[15px] font-medium transition-colors active:translate-y-px disabled:cursor-not-allowed disabled:active:translate-y-0"
         disabled={disabled || !value.trim()}
       >
         Check

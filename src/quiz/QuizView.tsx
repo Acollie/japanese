@@ -67,23 +67,33 @@ export function QuizView({ mode, forms, onExit }: QuizViewProps) {
   }
 
   return (
-    <div className="flex flex-col items-center gap-6 p-6">
-      <div className="flex w-full max-w-[480px] justify-between">
-        <button type="button" className="text-sm text-neutral-500 dark:text-neutral-400" onClick={onExit}>
+    <div className="flex flex-col gap-8 px-6 pt-6 pb-12 sm:px-8">
+      <div className="flex items-center justify-between">
+        <button
+          type="button"
+          className="text-fg-muted hover:text-fg cursor-pointer text-[14px] transition-colors"
+          onClick={onExit}
+        >
           ← Home
         </button>
-        <span className="font-medium text-neutral-950 dark:text-neutral-100">
-          Score: {score.correct} / {score.attempts}
+        <span className="flex items-baseline gap-2 text-[13px]">
+          <span className="text-fg-subtle">Score</span>
+          <span className="text-fg font-mono tabular-nums">
+            {score.correct} / {score.attempts}
+          </span>
         </span>
       </div>
 
-      <div className="flex w-full max-w-[480px] flex-col items-center gap-2 rounded-xl border border-neutral-200 p-8 dark:border-neutral-800">
-        <p className="text-sm font-semibold uppercase tracking-wide text-purple-600 dark:text-purple-400">{promptLabel}</p>
-        <p className="my-3 text-4xl text-neutral-950 dark:text-neutral-100">
+      {/* Keyed on the question so a new prompt visibly replaces the old one. */}
+      <div key={`${question.verb.id}:${question.form}`} className="anim-swap flex flex-col items-center gap-2 text-center">
+        <p className="text-accent-text text-[13px] font-medium">{promptLabel}</p>
+        <p className="text-fg text-4xl tracking-tight sm:text-5xl">
           {question.verb.kanji === question.verb.kana ? question.verb.kana : `${question.verb.kanji} (${question.verb.kana})`}
         </p>
-        <p className="mb-5 italic text-neutral-500 dark:text-neutral-400">{question.verb.meaning}</p>
+        <p className="text-fg-muted text-[15px]">{question.verb.meaning}</p>
+      </div>
 
+      <div className="border-line flex flex-col gap-4 border-t pt-7">
         {mode === 'typed' ? (
           <TypedAnswerInput disabled={!!feedback} onSubmit={handleTypedSubmit} />
         ) : (
@@ -98,15 +108,24 @@ export function QuizView({ mode, forms, onExit }: QuizViewProps) {
 
         {feedback && (
           <div
-            className={`mt-4 w-full rounded-lg p-4 text-center ${
-              feedback.wasCorrect ? 'bg-green-500/10' : 'bg-red-500/10'
+            className={`anim-verdict rounded-panel border p-4 ${
+              feedback.wasCorrect ? 'border-correct-line bg-correct-soft' : 'border-wrong-line bg-wrong-soft'
             }`}
           >
-            <p className="text-neutral-500 dark:text-neutral-400">{feedback.wasCorrect ? 'Correct!' : 'Not quite.'}</p>
+            <p className={`text-[13px] font-medium ${feedback.wasCorrect ? 'text-correct' : 'text-wrong'}`}>
+              {feedback.wasCorrect ? 'Correct' : 'Not quite'}
+            </p>
+            <p className="text-fg-muted mt-1.5 text-[13px]">
+              Question: {promptLabel} of{' '}
+              {question.verb.kanji === question.verb.kana
+                ? question.verb.kana
+                : `${question.verb.kanji} (${question.verb.kana})`}{' '}
+              — {question.verb.meaning}
+            </p>
             {!feedback.wasCorrect && (
-              <p className="mt-2 text-[15px] text-neutral-500 dark:text-neutral-400">You answered: {feedback.yourAnswer}</p>
+              <p className="text-fg-muted mt-1.5 text-[13px]">You answered {feedback.yourAnswer}</p>
             )}
-            <p className="my-2 text-xl text-neutral-950 dark:text-neutral-100">
+            <p className="text-fg mt-2 text-xl">
               Answer:{' '}
               {feedback.correct.kanji === feedback.correct.kana
                 ? feedback.correct.kana
@@ -114,10 +133,10 @@ export function QuizView({ mode, forms, onExit }: QuizViewProps) {
             </p>
             <button
               type="button"
-              className="mt-2 rounded-lg bg-purple-600 px-6 py-2.5 text-[15px] text-white"
+              className="bg-accent text-accent-fg rounded-control mt-4 w-full cursor-pointer px-6 py-3 text-[15px] font-medium transition-colors active:translate-y-px"
               onClick={nextQuestion}
             >
-              Next question →
+              Next question
             </button>
           </div>
         )}

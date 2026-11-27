@@ -8,10 +8,13 @@ interface MultipleChoiceOptionsProps {
   onSelect: (kana: string) => void;
 }
 
-const BASE = 'rounded-lg border px-2.5 py-3.5 text-[17px] disabled:cursor-default';
-const NEUTRAL = 'border-neutral-200 bg-white text-neutral-950 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100';
-const CORRECT = 'border-green-500 bg-green-500/15 text-neutral-950 dark:text-neutral-100';
-const INCORRECT = 'border-red-500 bg-red-500/15 text-neutral-950 dark:text-neutral-100';
+const BASE =
+  'rounded-control border px-3 py-3.5 text-[17px] transition-colors active:translate-y-px disabled:cursor-default disabled:active:translate-y-0';
+const NEUTRAL = 'border-line bg-surface text-fg hover:border-accent-line hover:bg-surface-2 cursor-pointer';
+const CORRECT = 'border-correct-line bg-correct-soft text-fg';
+const INCORRECT = 'border-wrong-line bg-wrong-soft text-fg';
+/** Unpicked options once the answer is in: present but no longer competing for attention. */
+const SETTLED = 'border-line-soft bg-surface text-fg-subtle';
 
 export function MultipleChoiceOptions({ options, disabled, selected, correctKana, onSelect }: MultipleChoiceOptionsProps) {
   return (
@@ -21,6 +24,7 @@ export function MultipleChoiceOptions({ options, disabled, selected, correctKana
         if (selected) {
           if (option.kana === correctKana) variant = CORRECT;
           else if (option.kana === selected) variant = INCORRECT;
+          else variant = SETTLED;
         }
         return (
           <button

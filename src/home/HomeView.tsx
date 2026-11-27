@@ -20,6 +20,22 @@ const DOMAIN_HEADINGS: Record<Domain, { title: string; blurb: string }> = {
   counting: { title: '数え方練習', blurb: 'Say the number and counter together: 一匹 いっぴき, 三匹 さんびき.' },
 };
 
+/** Segmented-control styling, shared by the domain and mode switchers. */
+const SEGMENT_TRACK = 'bg-canvas border-line rounded-control grid gap-1 border p-1';
+const SEGMENT_BASE =
+  'rounded-inner px-3 py-2.5 text-[15px] transition-colors active:translate-y-px cursor-pointer';
+const SEGMENT_ON = 'bg-accent text-accent-fg';
+const SEGMENT_OFF = 'text-fg-muted hover:bg-surface hover:text-fg';
+
+/** Selectable tile in the forms / counters grids. */
+const TILE_BASE =
+  'rounded-control flex cursor-pointer flex-col items-center gap-0.5 border px-2 py-3 text-center transition-colors active:translate-y-px';
+const TILE_ON = 'border-accent-line bg-accent-soft';
+const TILE_OFF = 'border-line bg-surface hover:border-accent-line hover:bg-surface-2';
+
+const SECTION_LABEL = 'text-fg text-[13px] font-medium';
+const LINK_BUTTON = 'text-accent-text cursor-pointer text-[13px] hover:underline';
+
 interface HomeViewProps {
   domain: Domain;
   onDomainChange: (domain: Domain) => void;
@@ -46,47 +62,39 @@ interface CounterGridProps {
   cannotStart: boolean;
 }
 
-/** Shared by the Counters and Counting domains — same shape, different pool. */
+/** Shared by the Counters and Counting domains, same shape, different pool. */
 function CounterGrid({ pool, selectedIds, onToggle, onToggleAll, cannotStart }: CounterGridProps) {
   const allSelected = selectedIds.length === pool.length;
 
   return (
-    <div className="mt-2 w-full max-w-[480px]">
-      <div className="mb-2 flex items-center justify-between">
-        <span className="text-[13px] uppercase tracking-wide text-neutral-500 dark:text-neutral-400">
-          Counters to practice
-        </span>
-        <button type="button" className="text-[13px] text-purple-600 underline dark:text-purple-400" onClick={onToggleAll}>
+    <div className="flex w-full flex-col gap-2.5">
+      <div className="flex items-baseline justify-between">
+        <span className={SECTION_LABEL}>Counters to practice</span>
+        <button type="button" className={LINK_BUTTON} onClick={onToggleAll}>
           {allSelected ? 'Unselect all' : 'Select all'}
         </button>
       </div>
-      <div className="grid grid-cols-3 gap-2" role="group" aria-label="Counters to practice">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3" role="group" aria-label="Counters to practice">
         {pool.map((counter) => {
           const active = selectedIds.includes(counter.id);
           return (
             <button
               key={counter.id}
               type="button"
-              className={`flex flex-col items-center gap-0.5 rounded-lg border px-1 py-2.5 transition-colors ${
-                active
-                  ? 'border-purple-300 bg-purple-50 text-purple-600 dark:border-purple-800 dark:bg-purple-950/40 dark:text-purple-400'
-                  : 'border-neutral-200 bg-white text-neutral-950 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100'
-              }`}
+              className={`${TILE_BASE} ${active ? TILE_ON : TILE_OFF}`}
               aria-pressed={active}
               onClick={() => onToggle(counter.id)}
             >
-              <span className="text-sm font-semibold">
+              <span className={`text-[15px] font-medium ${active ? 'text-accent-text' : 'text-fg'}`}>
                 {counter.kanji} ({counter.kana})
               </span>
-              <span className="text-[11px] leading-tight opacity-75">{counter.usage}</span>
+              <span className="text-fg-muted text-[11px] leading-tight">{counter.usage}</span>
             </button>
           );
         })}
       </div>
       {cannotStart && (
-        <p className="mt-2 text-[13px] text-neutral-500 dark:text-neutral-400">
-          Select at least {MIN_COUNTERS} counters to start.
-        </p>
+        <p className="text-fg-muted text-[13px]">Select at least {MIN_COUNTERS} counters to start.</p>
       )}
     </div>
   );
@@ -118,87 +126,91 @@ export function HomeView({
       : (domain === 'counters' ? selectedCounterIds : selectedCountingIds).length < MIN_COUNTERS;
 
   return (
-    <div className="flex flex-col items-center gap-4 px-6 py-12 text-center">
-      <h1 className="text-4xl font-medium tracking-tight text-neutral-950 dark:text-neutral-100">
-        {DOMAIN_HEADINGS[domain].title}
-      </h1>
-      <p className="mb-2 text-neutral-500 dark:text-neutral-400">{DOMAIN_HEADINGS[domain].blurb}</p>
+    <div className="flex flex-col gap-7 px-6 pt-10 pb-12 sm:px-8">
+      <header className="flex flex-col gap-2">
+        <h1 className="text-fg text-3xl font-semibold tracking-tight sm:text-4xl">
+          {DOMAIN_HEADINGS[domain].title}
+        </h1>
+        <p className="text-fg-muted max-w-[52ch] text-[15px] leading-relaxed">{DOMAIN_HEADINGS[domain].blurb}</p>
+      </header>
 
-      <div className="flex gap-2 rounded-full bg-neutral-100 p-1 dark:bg-neutral-800" role="radiogroup" aria-label="Practice domain">
-        {(Object.keys(DOMAIN_LABELS) as Domain[]).map((d) => (
-          <button
-            key={d}
-            type="button"
-            className={`rounded-full px-5 py-2.5 text-[15px] transition-colors ${
-              domain === d ? 'bg-purple-600 text-white' : 'text-neutral-500 dark:text-neutral-400'
-            }`}
-            role="radio"
-            aria-checked={domain === d}
-            onClick={() => onDomainChange(d)}
-          >
-            {DOMAIN_LABELS[d]}
-          </button>
-        ))}
-      </div>
+      <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-2">
+          <span className={SECTION_LABEL} id="domain-label">
+            Practice
+          </span>
+          <div className={`${SEGMENT_TRACK} grid-cols-3`} role="radiogroup" aria-labelledby="domain-label">
+            {(Object.keys(DOMAIN_LABELS) as Domain[]).map((d) => (
+              <button
+                key={d}
+                type="button"
+                className={`${SEGMENT_BASE} ${domain === d ? SEGMENT_ON : SEGMENT_OFF}`}
+                role="radio"
+                aria-checked={domain === d}
+                onClick={() => onDomainChange(d)}
+              >
+                {DOMAIN_LABELS[d]}
+              </button>
+            ))}
+          </div>
+        </div>
 
-      <div className="flex gap-2 rounded-full bg-neutral-100 p-1 dark:bg-neutral-800" role="radiogroup" aria-label="Quiz mode">
-        <button
-          type="button"
-          className={`rounded-full px-5 py-2.5 text-[15px] transition-colors ${
-            mode === 'typed' ? 'bg-purple-600 text-white' : 'text-neutral-500 dark:text-neutral-400'
-          }`}
-          role="radio"
-          aria-checked={mode === 'typed'}
-          onClick={() => onModeChange('typed')}
-        >
-          Type the answer
-        </button>
-        <button
-          type="button"
-          className={`rounded-full px-5 py-2.5 text-[15px] transition-colors ${
-            mode === 'multiple-choice' ? 'bg-purple-600 text-white' : 'text-neutral-500 dark:text-neutral-400'
-          }`}
-          role="radio"
-          aria-checked={mode === 'multiple-choice'}
-          onClick={() => onModeChange('multiple-choice')}
-        >
-          Multiple choice
-        </button>
+        <div className="flex flex-col gap-2">
+          <span className={SECTION_LABEL} id="mode-label">
+            Answer mode
+          </span>
+          <div className={`${SEGMENT_TRACK} grid-cols-2`} role="radiogroup" aria-labelledby="mode-label">
+            <button
+              type="button"
+              className={`${SEGMENT_BASE} ${mode === 'typed' ? SEGMENT_ON : SEGMENT_OFF}`}
+              role="radio"
+              aria-checked={mode === 'typed'}
+              onClick={() => onModeChange('typed')}
+            >
+              Type the answer
+            </button>
+            <button
+              type="button"
+              className={`${SEGMENT_BASE} ${mode === 'multiple-choice' ? SEGMENT_ON : SEGMENT_OFF}`}
+              role="radio"
+              aria-checked={mode === 'multiple-choice'}
+              onClick={() => onModeChange('multiple-choice')}
+            >
+              Multiple choice
+            </button>
+          </div>
+        </div>
       </div>
 
       {domain === 'verbs' ? (
-        <div className="mt-2 w-full max-w-[480px]">
-          <div className="mb-2 flex items-center justify-between">
-            <span className="text-[13px] uppercase tracking-wide text-neutral-500 dark:text-neutral-400">Forms to practice</span>
-            <button type="button" className="text-[13px] text-purple-600 underline dark:text-purple-400" onClick={onToggleAllForms}>
+        <div className="flex w-full flex-col gap-2.5">
+          <div className="flex items-baseline justify-between">
+            <span className={SECTION_LABEL}>Forms to practice</span>
+            <button type="button" className={LINK_BUTTON} onClick={onToggleAllForms}>
               {allFormsSelected ? 'Unselect all' : 'Select all'}
             </button>
           </div>
-          <div className="grid grid-cols-3 gap-2" role="group" aria-label="Forms to practice">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3" role="group" aria-label="Forms to practice">
             {QUIZ_FORMS.map((form) => {
               const active = selectedForms.includes(form);
               return (
                 <button
                   key={form}
                   type="button"
-                  className={`flex flex-col items-center gap-0.5 rounded-lg border px-1 py-2.5 transition-colors ${
-                    active
-                      ? 'border-purple-300 bg-purple-50 text-purple-600 dark:border-purple-800 dark:bg-purple-950/40 dark:text-purple-400'
-                      : 'border-neutral-200 bg-white text-neutral-950 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100'
-                  }`}
+                  className={`${TILE_BASE} ${active ? TILE_ON : TILE_OFF}`}
                   aria-pressed={active}
                   onClick={() => onToggleForm(form)}
                 >
-                  <span className="text-[13px] font-semibold">{FORM_SHORT_LABELS[form]}</span>
-                  <span className="text-sm">{FORM_GRID_INFO[form].ending}</span>
-                  <span className="text-[11px] leading-tight opacity-75">{FORM_GRID_INFO[form].gloss}</span>
+                  <span className="text-fg-muted text-[11px] font-medium">{FORM_SHORT_LABELS[form]}</span>
+                  <span className={`text-[15px] font-medium ${active ? 'text-accent-text' : 'text-fg'}`}>
+                    {FORM_GRID_INFO[form].ending}
+                  </span>
+                  <span className="text-fg-muted text-[11px] leading-tight">{FORM_GRID_INFO[form].gloss}</span>
                 </button>
               );
             })}
           </div>
-          {cannotStart && (
-            <p className="mt-2 text-[13px] text-neutral-500 dark:text-neutral-400">Select at least one form to start.</p>
-          )}
+          {cannotStart && <p className="text-fg-muted text-[13px]">Select at least one form to start.</p>}
         </div>
       ) : domain === 'counters' ? (
         <CounterGrid
@@ -218,17 +230,23 @@ export function HomeView({
         />
       )}
 
-      <button
-        type="button"
-        className="mt-4 rounded-lg bg-purple-600 px-9 py-3.5 text-lg text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
-        onClick={onStart}
-        disabled={cannotStart}
-      >
-        Start quiz
-      </button>
-      <button type="button" className="text-sm text-neutral-500 underline dark:text-neutral-400" onClick={onViewStats}>
-        View progress
-      </button>
+      <div className="flex flex-col gap-2.5">
+        <button
+          type="button"
+          className="bg-accent text-accent-fg rounded-control disabled:bg-line disabled:text-fg-subtle w-full cursor-pointer px-6 py-3.5 text-[15px] font-medium transition-colors active:translate-y-px disabled:cursor-not-allowed disabled:active:translate-y-0"
+          onClick={onStart}
+          disabled={cannotStart}
+        >
+          Start quiz
+        </button>
+        <button
+          type="button"
+          className="border-line text-fg-muted rounded-control hover:bg-canvas hover:text-fg w-full cursor-pointer border px-6 py-3 text-[14px] transition-colors active:translate-y-px"
+          onClick={onViewStats}
+        >
+          View progress
+        </button>
+      </div>
     </div>
   );
 }

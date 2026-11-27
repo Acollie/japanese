@@ -11,7 +11,7 @@ export const counters: CounterEntry[] = [
   { id: 'nin', kanji: '人', kana: 'にん', usage: 'people' },
   { id: 'hiki', kanji: '匹', kana: 'ひき', usage: 'small animals (cats, dogs, fish, bugs)' },
   { id: 'tou', kanji: '頭', kana: 'とう', usage: 'large animals (cows, horses, elephants)' },
-  { id: 'wa', kanji: '羽', kana: 'わ', usage: 'birds — and, famously, rabbits' },
+  { id: 'wa', kanji: '羽', kana: 'わ', usage: 'birds, and famously rabbits' },
   { id: 'hon', kanji: '本', kana: 'ほん', usage: 'long, thin objects (pens, bottles, trees)' },
   { id: 'mai', kanji: '枚', kana: 'まい', usage: 'flat, thin objects (paper, plates, shirts)' },
   { id: 'satsu', kanji: '冊', kana: 'さつ', usage: 'bound volumes (books, magazines)' },
@@ -23,7 +23,7 @@ export const counters: CounterEntry[] = [
     id: 'tsu',
     kanji: 'つ',
     kana: 'つ',
-    usage: 'general objects, native numbers (1–10)',
+    usage: 'general objects, native numbers (1-10)',
     numericOnly: true,
   },
 ];

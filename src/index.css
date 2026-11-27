@@ -1,9 +1,125 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
 
+/*
+ * Design tokens.
+ *
+ * Latin text renders in Geist; Japanese falls through to the platform gothic
+ * faces, which is what the fallback chain is for. Numbers use Geist Mono so
+ * scores and accuracies stay on a fixed grid as they change.
+ *
+ * Accent is 藍 (aizome indigo). Green and red are reserved for answer
+ * correctness, so the accent has to sit outside both.
+ */
 @theme {
-  --font-sans: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', -apple-system, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Geist Variable', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', -apple-system, system-ui, 'Segoe UI',
+    Roboto, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #f4f4f5;
+  --color-surface: #ffffff;
+  --color-surface-2: #fafafa;
+  --color-line: #e3e3e7;
+  --color-line-soft: #eeeef0;
+
+  --color-fg: #18181b;
+  --color-fg-muted: #52525b;
+  --color-fg-subtle: #71717a;
+
+  --color-accent: #2b4c7e;
+  --color-accent-fg: #ffffff;
+  --color-accent-text: #2b4c7e;
+  --color-accent-soft: #eaf0f9;
+  --color-accent-line: #b9cbe6;
+
+  --color-correct: #15803d;
+  --color-correct-soft: #edf7f0;
+  --color-correct-line: #bde0c8;
+
+  --color-wrong: #b91c1c;
+  --color-wrong-soft: #fdeeee;
+  --color-wrong-line: #f0c6c6;
+
+  /* One radius system: shell wraps panels, panels wrap controls. */
+  --radius-shell: 20px;
+  --radius-panel: 14px;
+  --radius-control: 10px;
+  --radius-inner: 6px;
+
+  --shadow-card: 0 1px 2px rgb(24 24 27 / 0.05), 0 16px 40px -20px rgb(24 24 27 / 0.14);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-canvas: #09090b;
+    --color-surface: #111113;
+    --color-surface-2: #17171a;
+    --color-line: #27272a;
+    --color-line-soft: #1f1f22;
+
+    --color-fg: #f4f4f5;
+    --color-fg-muted: #a1a1aa;
+    --color-fg-subtle: #8b8b94;
+
+    --color-accent: #3a5e9e;
+    --color-accent-fg: #ffffff;
+    --color-accent-text: #8fb0e8;
+    --color-accent-soft: #16233a;
+    --color-accent-line: #2d456d;
+
+    --color-correct: #6ee7a8;
+    --color-correct-soft: #10231a;
+    --color-correct-line: #1f4634;
+
+    --color-wrong: #fca5a5;
+    --color-wrong-soft: #2a1416;
+    --color-wrong-line: #522a2d;
+
+    --shadow-card: none;
+  }
+}
+
+:root {
+  color-scheme: light dark;
 }
 
 body {
   margin: 0;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-text);
+  outline-offset: 2px;
+}
+
+/*
+ * Motion is limited to two moments, both of which report a state change the
+ * user would otherwise have to notice on their own: a new question replacing
+ * the old one in the same slot, and the answer verdict appearing.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes swap-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+
+  @keyframes verdict-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+
+  .anim-swap {
+    animation: swap-in 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .anim-verdict {
+    animation: verdict-in 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
 }
